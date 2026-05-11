@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Letter for Sara</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Patrick Hand', cursive;
+    background: coral;
+    height: 100vh;
+    width: 100vw;
+    touch-action: manipulation;
+}
+
+/* Blue roses */
+.rose {
+    position: absolute;
+    top: -50px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh);
+    }
+}
+
+/* Envelope */
+.envelope {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 85px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 85%;
+    max-width: 320px;
+    transform: translate(-50%, -50%);
+    background: white;
+    color: black;
+    padding: 22px;
+    border-radius: 16px;
+    z-index: 5;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.25);
+}
+
+.popup button{
+    border:none;
+    padding:10px 18px;
+    border-radius:12px;
+    margin:8px;
+    font-family:'Patrick Hand', cursive;
+    font-size:18px;
+}
+
+/* Letter */
+.letter {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 92%;
+    height: 82%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #fffdf5;
+    color: #2b2b2b;
+    padding: 28px;
+    border-radius: 18px;
+    line-height: 1.9;
+    z-index: 10;
+    box-shadow: 0 0 30px rgba(0,0,0,0.25);
+    font-size: 22px;
+}
+
+/* Cursor */
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 22px;
+    background: black;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Music */
+.music {
+    position: fixed;
+    bottom: env(safe-area-inset-bottom, 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+}
+
+.music iframe{
+    width: 260px;
+    height: 75px;
+    border-radius: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="music">
+<iframe 
+src="https://www.youtube.com/embed/NdYWuo9OFAw?controls=1"
+frameborder="0"
+allow="autoplay">
+</iframe>
+</div>
+
+<div class="envelope" onclick="openQuestion()">💌</div>
+
+<div class="popup" id="popup">
+    <p>Do you want to open it?</p>
+    <button onclick="openLetter()">Yes</button>
+    <button onclick="openLetter()">Maybe</button>
+    <button onclick="noAction()">No</button>
+</div>
+
+<div class="letter" id="letter">
+<h2 id="title"></h2>
+<p id="text"></p><span class="cursor"></span>
+</div>
+
+<script>
+for (let i = 0; i < 30; i++) {
+    let rose = document.createElement("div");
+    rose.classList.add("rose");
+    rose.innerHTML = "🌹";
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.animationDuration = (6 + Math.random() * 6) + "s";
+    rose.style.filter = "hue-rotate(200deg)";
+    document.body.appendChild(rose);
+}
+
+function openQuestion() {
+    document.getElementById("popup").style.display = "block";
+}
+
+function openLetter() {
+    document.getElementById("popup").style.display = "none";
+    document.getElementById("letter").style.display = "block";
+    startTyping();
+}
+
+function noAction() {
+    alert("click the other two options");
+}
+
+const titleText = "Hey Sara...\n\n";
+
+const letterText = `Heyyy sarraaaaaaaa 💙
+
+Happy birthday to youuuuu. How’s turning sixteen feeling like to you? Are you enjoying it? I hope you do!!!
+
+I am so sorry for the late gift. Umm, I had these annoying 20 markers which genuinely took my brain out 😭 but anywhichways the point of the matter is that…
+
+I hope you like this gift and I also hope you had an amazing day that day, and if not then I hope the days after made up for it.
+
+I genuinely can’t believe it’s been more than two years now. Honestly, it has been such a roller coaster, but somehow… I kind of enjoyed this roller coaster. It’s lovely with you, and honestly the best part is all those memories that we created together. I really miss all of them. Sometimes it still feels like it was just two years back.
+
+But anyways, as they say, everything is for the best.
+
+I just want you to know that I was and I am wishing you a very very very happpyyyy birthdayyy (belated 😭💙).
+
+I hope you’re enjoying there and smiling a lot because you deserve to.
+
+Love you tooooo muchhhhh.
+
+And I seriously hope we MEEETTT at so sosoru because c’mon we HAVE to… 🍭🍭🍭🎆🎆🎢
+
+Till then, take care of yourself and stay the same chaotic, lovely person that you are.
+
+~XO. S.T`;
+
+let i = 0;
+
+function startTyping() {
+    let speed = 20;
+
+    function typeTitle() {
+        if (i < titleText.length) {
+            document.getElementById("title").innerHTML += titleText.charAt(i);
+            i++;
+            setTimeout(typeTitle, speed);
+        } else {
+            i = 0;
+            setTimeout(typeLetter, 1500);
+        }
+    }
+
+    function typeLetter() {
+        if (i < letterText.length) {
+            let char = letterText.charAt(i);
+            document.getElementById("text").innerHTML += char;
+
+            let delay = 20;
+
+            let current = document.getElementById("text").innerText;
+
+            if (
+                current.includes("roller coaster") ||
+                current.includes("I really miss all of them") ||
+                current.includes("happpyyyy birthdayyy") ||
+                current.includes("Love you tooooo muchhhhh") ||
+                current.includes("we HAVE to")
+            ) {
+                delay = 50;
+            }
+
+            if (char === "." || char === "\n") {
+                delay += 120;
+            }
+
+            i++;
+            setTimeout(typeLetter, delay);
+        }
+    }
+
+    typeTitle();
+}
+</script>
+
+</body>
+</html>
